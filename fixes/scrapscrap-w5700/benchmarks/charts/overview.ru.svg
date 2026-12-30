@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="468" viewBox="0 0 1080 468" role="img" aria-labelledby="title description" xml:lang="ru">
+<title id="title">Подача кадров в главном меню</title><desc id="description">Игра без модуля 2,32 FPS. Прямая запись 2,17 FPS. Запись через ОЗУ 19,92 FPS. Профиль 39 59,52 FPS</desc>
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0e1d32"/><stop offset="1" stop-color="#101525"/></linearGradient></defs>
+<rect x="0" y="0" width="1080" height="468" rx="22" fill="url(#bg)" opacity="1"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="37" y="31" width="9" height="9" rx="2" fill="#5ee5c2" opacity="1"/>
+<rect x="51" y="26" width="9" height="14" rx="2" fill="#5ee5c2" opacity="1"/>
+<rect x="65" y="20" width="9" height="20" rx="2" fill="#5ee5c2" opacity="1"/>
+<text x="90" y="40" font-size="16" fill="#5ee5c2" font-weight="700" text-anchor="start" letter-spacing="1.8">SCRAPSCRAP   /   W5700</text>
+<text x="1040" y="40" font-size="16" fill="#abc0d5" font-weight="600" text-anchor="end" letter-spacing="1.5">D3D11   /   01   /   03</text>
+<text x="38" y="89" font-size="34" fill="#f1f6fc" font-weight="700" text-anchor="start" letter-spacing="-0.65">Подача кадров в главном меню</text>
+<path d="M330 144L330 389" fill="none" stroke="#2a3a53" stroke-width="1"/>
+<text x="330" y="131" font-size="17" fill="#abc0d5" font-weight="500" text-anchor="middle" letter-spacing="0">0</text>
+<path d="M474.5 144L474.5 389" fill="none" stroke="#2a3a53" stroke-width="1"/>
+<text x="474.5" y="131" font-size="17" fill="#abc0d5" font-weight="500" text-anchor="middle" letter-spacing="0">15</text>
+<path d="M619 144L619 389" fill="none" stroke="#2a3a53" stroke-width="1"/>
+<text x="619" y="131" font-size="17" fill="#abc0d5" font-weight="500" text-anchor="middle" letter-spacing="0">30</text>
+<path d="M763.5 144L763.5 389" fill="none" stroke="#2a3a53" stroke-width="1"/>
+<text x="763.5" y="131" font-size="17" fill="#abc0d5" font-weight="500" text-anchor="middle" letter-spacing="0">45</text>
+<path d="M908 144L908 389" fill="none" stroke="#2a3a53" stroke-width="1"/>
+<text x="908" y="131" font-size="17" fill="#abc0d5" font-weight="500" text-anchor="middle" letter-spacing="0">60</text>
+<text x="1039" y="131" font-size="17" fill="#abc0d5" font-weight="600" text-anchor="end" letter-spacing="1">FPS</text>
+<text x="38" y="170" font-size="21" fill="#f1f6fc" font-weight="600" text-anchor="start" letter-spacing="0">Игра без модуля</text>
+<text x="38" y="193" font-size="17" fill="#abc0d5" font-weight="400" text-anchor="start" letter-spacing="0">VSync выкл.   ·   40 с</text>
+<rect x="330" y="162" width="578" height="20" rx="5" fill="#1d2b42" opacity="1"/>
+<rect x="330" y="162" width="22.397164042539366" height="20" rx="5" fill="#77bafc" opacity="1"/>
+<text x="1040" y="181" font-size="30" fill="#77bafc" font-weight="700" text-anchor="end" letter-spacing="-0.4">2,32</text>
+<text x="38" y="233" font-size="21" fill="#f1f6fc" font-weight="600" text-anchor="start" letter-spacing="0">Прямая запись</text>
+<text x="38" y="256" font-size="17" fill="#abc0d5" font-weight="400" text-anchor="start" letter-spacing="0">Ранний тест   ·   90 с</text>
+<rect x="330" y="225" width="578" height="20" rx="5" fill="#1d2b42" opacity="1"/>
+<rect x="330" y="225" width="20.86899912124683" height="20" rx="5" fill="#92a7c7" opacity="1"/>
+<text x="1040" y="244" font-size="30" fill="#92a7c7" font-weight="700" text-anchor="end" letter-spacing="-0.4">2,17</text>
+<text x="38" y="296" font-size="21" fill="#f1f6fc" font-weight="600" text-anchor="start" letter-spacing="0">Запись через ОЗУ</text>
+<text x="38" y="319" font-size="17" fill="#abc0d5" font-weight="400" text-anchor="start" letter-spacing="0">Ранний модуль   ·   180 с</text>
+<rect x="330" y="288" width="578" height="20" rx="5" fill="#1d2b42" opacity="1"/>
+<rect x="330" y="288" width="191.91271240316365" height="20" rx="5" fill="#a99dfb" opacity="1"/>
+<text x="1040" y="307" font-size="30" fill="#a99dfb" font-weight="700" text-anchor="end" letter-spacing="-0.4">19,92</text>
+<text x="38" y="359" font-size="21" fill="#f1f6fc" font-weight="600" text-anchor="start" letter-spacing="0">Профиль 39</text>
+<text x="38" y="382" font-size="17" fill="#abc0d5" font-weight="400" text-anchor="start" letter-spacing="0">Z07 / Z2   ·   80 с</text>
+<rect x="330" y="351" width="578" height="20" rx="5" fill="#1d2b42" opacity="1"/>
+<rect x="330" y="351" width="573.4222313666359" height="20" rx="5" fill="#5ee5c2" opacity="1"/>
+<text x="1040" y="370" font-size="30" fill="#5ee5c2" font-weight="700" text-anchor="end" letter-spacing="-0.4">59,52</text>
+<path d="M38 409L1042 409" fill="none" stroke="#2a3a53" stroke-width="1"/>
+<text x="38" y="442" font-size="18" fill="#abc0d5" font-weight="400" text-anchor="start" letter-spacing="0">Исторические замеры с разными настройками и параметрами запуска. Учитывается весь интервал.</text>
+</g></svg>

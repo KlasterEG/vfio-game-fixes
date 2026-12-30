@@ -1,0 +1,21 @@
+# Deliver executables and their checksums as release assets.
+**/artifacts/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.exp
+*.lib
+*.ilk
+*.user
+*.suo
+*.log
+.vs/
+.vscode/
+.idea/
+**/Logs/
+active.txt
+SHA256SUMS.txt
+.local/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,4 @@
+JobSystem: Creating JobQueue using job-worker-count value 1
+GfxDevice: creating device client; kGfxThreadingModeClientWorkerJobs
+    Version:  Direct3D 11.0 [level 11.0]
+[Physics::Module] Threading Mode: Multi-Threaded

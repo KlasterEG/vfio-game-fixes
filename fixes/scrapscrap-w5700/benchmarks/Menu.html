@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCRAPSCRAP · Время кадра на W5700</title>
+<style>
+*{box-sizing:border-box}html{background:#101820;color:#eaf1f5;font:16px/1.45 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}body{max-width:1260px;margin:auto;padding:36px 36px 64px}h1{font-size:clamp(28px,4.35vw,54px);line-height:1.04;font-weight:650;letter-spacing:-.04em;margin:12px 0 16px}h2{font-size:23px;margin:0 0 8px;line-height:1.25}h3{margin:0}p{margin:.5em 0;max-width:1000px}header{margin-bottom:26px}header span,.accent{color:#71dfce}.sub,small,footer{color:#abc0d0}.eyebrow{font-weight:600;letter-spacing:.13em;font-size:13px;text-transform:uppercase}main{display:grid;gap:26px}section{border-top:1px solid #365364;padding-top:22px}button,input,select{font:inherit;color:inherit;background:#20313f;border:1px solid #476579;border-radius:8px;padding:8px 13px}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #76e3d1}button:hover,tr:hover{background:#2b4151}button[aria-pressed=true]{color:#10202a;background:#8ce4d5;border-color:#8ce4d5}button{text-align:left}select{max-width:100%}.wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}.panel{padding:22px;background:#17242f;border-radius:16px;border:1px solid #344d5c}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:12px}.stats>div{border-left:2px solid #476579;padding-left:14px}.stats b{font-size:clamp(24px,3vw,37px);letter-spacing:-.035em;font-weight:620;line-height:1.3;display:block}.stats small,.legend,footer{font-size:14px}.pill{display:inline-block;font-size:13px;font-weight:600;border:1px solid #947746;padding:5px 10px;border-radius:20px;color:#ffd691} .ok{color:#90e6d4;border-color:#41837c}.bad{color:#ffd691}svg{display:block;width:100%;height:auto;overflow:visible}.chart{margin:12px 0 4px;position:relative;overflow-x:auto}.chart svg{min-width:620px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:#b9c9d4}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.muted{color:#adc1cf}.detail{font-family:Consolas,monospace;font-size:13px;color:#b9ccdb;overflow-wrap:anywhere;white-space:normal;margin-top:8px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:10px;margin-top:12px}.tiles span{display:block;font-size:13px}.tiles b{display:block;font-size:21px}.tiles button{padding:10px 12px}.tableframe{max-height:430px;overflow:auto;scrollbar-color:#496a7d #16232e}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;margin-top:10px}th,td{text-align:right;border-bottom:1px solid #314555;padding:8px 10px;white-space:nowrap}th{position:sticky;top:0;background:#20303f;font-weight:600;color:#c3d6e0;z-index:1}th:first-child,td:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td button{background:transparent;padding:2px 6px;border-color:transparent;color:#9bebe0}tr.active{background:#214743}.tableframe button[aria-pressed=true]{background:transparent;color:#a2f6de;border-color:transparent}a{color:#87e8dd}label{cursor:pointer}input[type=checkbox]{accent-color:#69d7c5}footer{margin-top:24px}code{color:#d8eaf5}#mark{padding:6px 0;color:#e0e9ef;min-height:32px;font-size:14px}#summary{font-size:18px}#name{font-size:22px;font-weight:500;max-width:100%}
+@media(max-width:740px){body{padding:22px 14px}.panel{padding:15px}.stats{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.wrap{gap:7px}.stats small,footer{font-size:13px}select,input{max-width:100%}#name{font-size:18px}}
+@media print{body{padding:0}html,.panel,th,td{background:white!important;color:#15232c!important}.tableframe{max-height:none;overflow:visible}.tableframe table{font-size:9px}section,.panel{break-inside:avoid}*{print-color-adjust:exact}button,select{color:#192a34!important;background:none!important}.sub,small,footer,.muted,.detail,.legend,#mark{color:#354b56}.tableframe{display:none}}
+</style></head>
+<body><header>
+<div class="eyebrow"><span>Windows 11 x64</span> &nbsp; / &nbsp; 20 vCPU &nbsp; / &nbsp; Radeon PRO W5700</div>
+<h1>SCRAPSCRAP · Главное меню · Z2</h1>
+<p id="summary"></p>
+<p class="sub">Windows 11 · Direct3D 11 · 1 920 × 1 080 в настройках игры · масштаб 85% · среднее качество · VSync выключена · ограничение FPS снято</p>
+</header>
+<main>
+<div class="panel">
+<div class="wrap spread"><div id="name"></div><span class="pill" id="status"></span></div>
+<div class="detail" id="flags"></div>
+<div class="stats" id="stats"></div>
+<div class="wrap spread"><h2>Подача кадров по секундам</h2><div class="legend"><span><i style="background:#6ad7c3"></i>60 и выше</span><span><i style="background:#efa960"></i>Меньше 60</span></div></div>
+<div class="chart" id="chart"></div>
+<div id="mark" aria-live="polite"></div>
+<p class="muted" id="context"></p>
+<p id="roll" class="muted"></p><p id="notes" class="bad"></p></div>
+<section><h2>Семь замеров Z2</h2><p class="muted">Выбери замер, чтобы увидеть его график. Изменения между отдельными запусками зависят и от загрузки системы.</p><div id="tiles" class="tiles"></div></section>
+<section>
+<div class="wrap spread"><h2>Замеры этой сборки</h2><span id="counter" class="muted"></span></div>
+<div class="wrap"><input id="query" type="search" placeholder="Код или название" aria-label="Поиск замера">
+<select id="order" aria-label="Порядок строк"><option value="recent">Сначала новые</option><option value="fps">По среднему FPS</option><option value="min">По минимуму за секунду</option><option value="p95">По 95-му процентилю</option></select>
+<label><input id="long" type="checkbox"> От 60 секунд</label>
+<label><input id="all" type="checkbox"> Включить служебные</label></div>
+<div class="tableframe"><table>
+<thead><tr><th>Код</th><th>Режим</th><th>Сек.</th><th>FPS</th><th>Мин.</th><th>≥60, с</th><th>P95, мс</th><th>P99, мс</th><th>≤16,7 мс</th><th>3D</th></tr></thead>
+<tbody id="body"></tbody></table></div></section>
+<section><h2>Как читать результаты</h2>
+<p>Счётчик Windows <code>D3DKMT</code> показывает, сколько кадров процесс подал на вывод. Частота монитора составляет 60 Гц. При более высокой скорости отрисовки часть кадров может не попасть на экран.</p>
+<p>Столбцы показывают полные секунды от начала каждого измерения. Для устойчивых 60 FPS проверяем как минимум минуту с активным окном, среднюю скорость от 60 и отсутствие полных секунд ниже 60. Формальные проверки не исключают ошибок картинки в других сценах. Равномерность отдельных кадров оцениваем отдельно. Дополнительно секундное окно сдвигается на 0,1 с по всему прогону, чтобы проверить чувствительность результата к границам секунд. Эти окна перекрываются.</p>
+<p>Для 60 FPS на кадр приходится 16,67 мс. P95 — время, за которое уложились 95% измеренных межкадровых интервалов. Время оценено по середине интервала опроса Windows с шагом около 2 мс. Интервалы, в которых за один опрос пришло несколько кадров, не включены в процентили. Все кадры входят в среднюю скорость.</p>
+<p>Числа относятся к движущемуся главному меню. В других сценах нагрузка может заметно отличаться. Меньшее время загрузки при повторных запусках также зависит от кэшей игры, драйвера и Windows.</p></section>
+</main><footer><a href="Summary.csv">Сводная таблица</a> · <a href="Summary-seconds.csv">Ряды по секундам</a> · <a href="Rolling.csv">Скользящее окно</a> · <a href="Load.csv">Загрузка CPU и GPU</a> · <a href="../../../README.ru.md">Методика и ограничения</a></footer>
+<script>
+'use strict';
+const {data,preferred}={"data":[{"tag":"Z01_legacy1","p":28,"roll":{"n":291,"passed":61,"min":52,"max":62},"stamp":1798620794200,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":58.399,"min":53,"max":61,"sec":[60,58,56,58,59,59,58,59,58,59,59,53,56,59,58,58,57,58,59,61,60,59,56,59,61,58,58,57,61,61],"n":1752,"s":30,"ok":6,"t":16.79,"t95":21.038,"t99":24.112,"peak":28.906,"timely":46.66,"slow":0,"skips":0,"why":[],"gpu":72.6,"win":27.8,"msSent":0.683,"totalHits":2383752,"extra":0,"extraMiB":0,"delta":1806312,"dropped":0,"fg":100,"cleaned":true,"reached":false},{"tag":"Z02_smallCB","p":36,"roll":{"n":261,"passed":37,"min":53,"max":61},"stamp":1798620828257,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":57.109,"min":54,"max":61,"sec":[58,60,58,58,60,59,61,58,59,60,59,59,57,56,56,56,57,56,56,54,55,56,54,55,55,55,55],"n":1542,"s":27,"ok":4,"t":17.243,"t95":21.686,"t99":24.331,"peak":28.376,"timely":39.97,"slow":0,"skips":0,"why":[],"gpu":74.5,"win":26.9,"msSent":0.784,"totalHits":2182759,"extra":46920,"extraMiB":40.8,"delta":1589802,"dropped":0,"fg":100,"cleaned":true,"reached":false},{"tag":"Z03_shadow","p":37,"roll":{"n":231,"passed":95,"min":55,"max":63},"stamp":1798620859300,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":58.916,"min":55,"max":63,"sec":[57,56,56,55,56,58,56,58,60,61,61,59,60,62,62,62,59,59,59,60,58,58,59,63],"n":1414,"s":24,"ok":9,"t":16.662,"t95":20.853,"t99":23.17,"peak":25.469,"timely":50.11,"slow":0,"skips":0,"why":[],"gpu":73.3,"win":25.3,"msSent":0.733,"totalHits":1990807,"extra":37558,"extraMiB":36,"delta":1457906,"dropped":0,"fg":100,"cleaned":true,"reached":false},{"tag":"Z04_lean","p":38,"roll":{"n":231,"passed":127,"min":33,"max":64},"stamp":1798620887334,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":57.789,"min":33,"max":63,"sec":[62,60,60,58,59,60,61,60,61,59,59,58,58,45,33,42,62,63,61,58,63,61,62,62],"n":1387,"s":24,"ok":14,"t":16.539,"t95":24.914,"t99":32.744,"peak":36.583,"timely":54.55,"slow":9,"skips":0,"why":[],"gpu":68.3,"win":27.1,"msSent":0.644,"totalHits":1879302,"extra":0,"extraMiB":0,"delta":1429997,"dropped":0,"fg":100,"cleaned":true,"reached":false},{"tag":"Z05_all","p":39,"roll":{"n":271,"passed":223,"min":58,"max":66},"stamp":1798620915371,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":61.247,"min":58,"max":65,"sec":[64,64,65,65,65,62,61,62,61,61,60,60,61,61,61,59,60,61,60,62,59,58,62,61,61,59,59,61],"n":1715,"s":28,"ok":23,"t":16.303,"t95":19.588,"t99":21.388,"peak":30.722,"timely":63.19,"slow":0,"skips":0,"why":[],"gpu":74.7,"win":23.8,"msSent":0.661,"totalHits":2375541,"extra":42546,"extraMiB":43,"delta":1768716,"dropped":0,"fg":100,"cleaned":true,"reached":false},{"tag":"Z06_legacy1","p":28,"roll":{"n":211,"passed":28,"min":53,"max":61},"stamp":1798620947396,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":58,"min":53,"max":60,"sec":[58,58,58,58,57,59,59,57,57,53,56,57,60,58,58,59,58,59,60,57,60,60],"n":1276,"s":22,"ok":4,"t":16.833,"t95":20.971,"t99":23.281,"peak":29.669,"timely":45.88,"slow":0,"skips":0,"why":[],"gpu":72.6,"win":24.8,"msSent":0.741,"totalHits":1755210,"extra":0,"extraMiB":0,"delta":1315997,"dropped":0,"fg":100,"cleaned":true,"reached":false},{"tag":"Z07_long","p":39,"roll":{"n":791,"passed":390,"min":51,"max":65},"stamp":1798621075056,"allocated":null,"fallbacks":null,"build":"z2","session":"z","args":"-force-feature-level-11-0 -force-gfx-jobs legacy -job-worker-count 1","gfx":"ClientWorkerJobs","startup":35.1,"fps":59.525,"min":53,"max":64,"sec":[63,60,61,64,62,62,61,56,64,64,64,62,63,63,63,61,57,59,64,64,64,61,61,61,61,56,54,61,61,62,62,61,60,62,61,58,56,58,61,61,62,59,59,56,58,59,60,59,57,62,62,59,59,58,60,58,59,57,57,59,59,55,53,57,57,56,56,58,60,57,58,55,58,58,56,57,57,58,59,60],"n":4762,"s":80,"ok":39,"t":16.531,"t95":20.623,"t99":23.556,"peak":30.181,"timely":53.73,"slow":0,"skips":0,"why":[],"gpu":null,"win":null,"msSent":0.728,"totalHits":6675496,"extra":133120,"extraMiB":123.4,"delta":4909622,"dropped":0,"fg":100,"cleaned":true,"reached":false}],"preferred":"Z07_long"};
+const el=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number.isFinite(n)?Number(n).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const pct=n=>Number.isFinite(n)?fmt(n)+'%':'—';
+const names={
+0:'Копирование через ОЗУ',1:'Развёрнутый цикл',2:'Профиль записей',3:'Два размера',4:'Четыре размера',5:'Кэш и AVX',6:'Стоимость вызовов',7:'Потоковые записи',8:'Пустые ресурсы',9:'Проверка привязок',10:'Кэш и привязки',11:'Локальные счётчики',12:'Кэш и счётчики',13:'Профиль состояний',14:'Состояния конвейера',15:'Кэш массивов',16:'Параметры буфера',17:'Очистка по частям',18:'Очистка и сравнение',19:'Изменённые блоки',20:'Кольцо и счётчики',21:'Полная запись в кольцо',22:'Малое кольцо',23:'Выборочное сравнение',24:'Малое кольцо и счётчики',25:'Профиль передач',26:'Страницы D3D11.1',27:'Страницы и сравнение',28:'Облегчённые страницы',29:'Копия через буфер',30:'Упрощённая копия',31:'Страницы и копия',32:'Только 64 КиБ',33:'Подмена буфера данных',34:'Отбрасывание данных',35:'Копирование с DISCARD',36:'Расширенный кэш',37:'Кэш и подмена',38:'Реже читать таймер',39:'Комбинированный кэш',40:'Быстрый путь · 4 размера',41:'Быстрый путь · 16 размеров',42:'Быстрый путь · страницы'
+};
+const label=r=>(names[r.p]||('Режим '+r.p))+' · '+r.p;
+const allValid=data.filter(r=>!r.why.length);
+const reached=allValid.filter(r=>r.reached);
+
+const chosen=tag=>data.find(x=>x.tag===tag);
+let selected=chosen(preferred);
+const tiles=data.map(r=>[r.tag,r.tag===preferred?'Сохранённый замер':label(r)]);
+el('summary').textContent=fmt(data.reduce((v,r)=>v+r.n,0),0)+' кадров в '+data.length+' замерах. '+(reached.length?'Минуту и дольше без секунд ниже 60 FPS выдержали '+reached.length+' замера.':'Во всех длинных замерах есть секунды ниже 60 FPS.');
+const summary=(h,v,s)=>'<div><small>'+h+'</small><b>'+v+'</b><small>'+s+'</small></div>';
+const detail=(r,k)=>'Секунда '+(k+1)+' из '+r.s+' · '+r.sec[k]+' кадров · '+(r.sec[k]===60?'ровно 60':Math.abs(r.sec[k]-60)+' '+(r.sec[k]<60?'ниже':'выше')+' цели');
+function chart(r){
+  const n=r.s,w=1100,h=240,base=205,L=43,R=1084;
+  const min=Math.max(0,5*Math.floor((Math.min(r.min,60)-2)/5)),max=Math.ceil((Math.max(r.max,60)+2)/5)*5;
+  const y=v=>base-(base-16)*(v-min)/(max-min),x=i=>L+(R-L)*i/n,step=(R-L)/n;
+  const at=(a,b,t,align='end',s='#a8bfd0')=>'<text x="'+a+'" y="'+b+'" fill="'+s+'" font-size="14" text-anchor="'+align+'">'+t+'</text>';
+  let svg='<svg role="img" aria-label="Число кадров за секунду, от '+r.min+' до '+r.max+'" viewBox="0 0 '+w+' '+h+'">';
+  for(let v=min;v<=max;v+=5)if(v===60||max-min<=30||v%10===0){
+    svg+='<path d="M'+L+' '+y(v)+' H'+R+'" stroke="#354d5e"/>'+at(35,y(v)+5,v);
+  }
+  r.sec.forEach((v,i)=>{
+    const wid=Math.max(.65,step-Math.min(4,step*.19));
+    svg+='<rect data-index="'+i+'" x="'+(x(i)+(step-wid)/2)+'" y="'+y(v)+'" width="'+wid+'" height="'+(base-y(v))+'" rx="'+Math.min(2,wid/4)+'" fill="'+(v>=60?'#6ad7c3':'#efa960')+'"><title>'+detail(r,i)+'</title></rect>';
+    if(!i||(i+1)%Math.max(3,Math.ceil(n/12))===0||i+1===n&&n%Math.max(3,Math.ceil(n/12))>=2)svg+=at(x(i+.5),base+24,i+1,'middle');
+  });
+  svg+='<path d="M'+L+' '+y(60)+' H'+R+'" stroke="#ffffff" stroke-dasharray="4 5" stroke-width="1.5" pointer-events="none"/></svg>';
+  el('chart').innerHTML=svg;
+  const pos=r.sec.indexOf(r.min);el('mark').textContent='Минимум · '+detail(r,pos);
+  el('chart').onpointermove=e=>{const b=e.currentTarget.querySelector('svg').getBoundingClientRect();
+    const k=Math.floor(((e.clientX-b.left)*w/b.width-L)/step);
+    if(k>=0&&k<n)el('mark').textContent=detail(r,k)};
+}
+
+function fill(){
+  const q=el('query').value.toLowerCase().trim(),order=el('order').value;
+  const rows=data.filter(r=>(el('all').checked||!r.why.length)&&(!el('long').checked||r.s>=60)&&[r.tag,label(r),r.build,r.args,r.gfx].join(' ').toLowerCase().includes(q)).reverse();
+  if(order==='fps')rows.sort((a,b)=>b.fps-a.fps);
+  if(order==='min')rows.sort((a,b)=>b.min-a.min||b.fps-a.fps);
+  if(order==='p95')rows.sort((a,b)=>a.t95-b.t95);
+  el('counter').textContent=rows.length+' из '+data.length;
+  el('body').innerHTML=rows.map(r=>'<tr class="'+(r===selected?'active':'')+'"><td><button data-key="'+r.tag+'" aria-pressed="'+(r===selected)+'">'+r.tag+'</button></td><td>'+(r.why.length?'* ':'')+label(r)+'</td>'+[r.s,fmt(r.fps,2),r.min,r.ok,fmt(r.t95,2),fmt(r.t99,2),pct(r.timely),pct(r.gpu)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="10">Нет совпадений</td></tr>';
+}
+function show(r){
+  selected=r;
+  el('name').textContent=r.tag+' · '+label(r)+' · '+(r.build||'версия не записана');
+  el('flags').textContent=[r.args,r.gfx,r.startup?'Загрузка меню '+fmt(r.startup)+' с':''].filter(Boolean).join(' · ');
+  el('status').className='pill'+(r.reached?' ok':'');
+  el('status').textContent=r.why.length?'Служебный замер':r.reached?'Устойчивые 60+':r.s<60?'Короче минуты':'Есть секунды ниже 60';
+  el('stats').innerHTML=summary('Средняя скорость',fmt(r.fps,2)+' FPS',fmt(r.n,0)+' кадров за '+r.s+' с')+summary('Секунд с 60+ FPS',r.ok+' из '+r.s,'Диапазон '+r.min+'–'+r.max+' FPS')+summary('Время кадра · P95',fmt(r.t95,2)+' мс','P50 '+fmt(r.t,2)+' · P99 '+fmt(r.t99,2)+' мс')+summary('В пределах 16,67 мс',pct(r.timely),'Дольше 33,33 мс · '+r.slow);
+  chart(r);
+  el('context').textContent=['Фокус '+pct(r.fg),'Опросов с несколькими кадрами · '+r.skips,Number.isFinite(r.msSent)?'Записи буферов · '+fmt(r.msSent,3)+' МиБ/кадр':'',r.gpu!==null?'GPU 3D · '+pct(r.gpu):'',r.win!==null?'CPU Windows · '+pct(r.win):'',r.allocated?'Мелкие блоки за весь запуск · '+fmt(r.allocated,0)+' МиБ':'' ,r.fallbacks!==null?'Запросы к резервному аллокатору за запуск · '+fmt(r.fallbacks,0):'',r.cleaned?'Временный файл удалён':''].filter(Boolean).join('   •   ');
+  el('roll').textContent='При сдвиге окна в одну секунду с шагом 0,1 с · '+r.roll.min+'–'+r.roll.max+' FPS. Порог 60 FPS достигнут в '+r.roll.passed+' из '+r.roll.n+' окон.';
+  el('notes').textContent=r.why.join('. ');
+  el('tiles').innerHTML=tiles.filter(([k],i)=>chosen(k)&&tiles.findIndex(([v])=>v===k)===i).map(([k,t])=>{
+    const row=chosen(k);
+    return '<button data-key="'+k+'" aria-pressed="'+(r.tag===k)+'"><span>'+t+'</span><b>'+fmt(row.fps,2)+'</b><span>'+k+' · '+row.s+' с</span></button>';
+  }).join('');
+  fill();
+}
+for(const id of ['body','tiles'])el(id).addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-key]');if(!btn)return;
+  show(chosen(btn.dataset.key));el('name').scrollIntoView({block:'start'});
+});
+for(const id of ['query','order','long','all'])el(id).addEventListener('input',fill);
+show(selected);
+</script></body></html>
